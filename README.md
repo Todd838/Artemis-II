@@ -20,7 +20,7 @@ npm run analyze     # rebuilds output/mission_sites.json from the full catalog
 **Requirements:** Node.js 18+, plus `curl` and `unzip` (macOS/Linux usually have these).
 
 **What `npm run download` does:**
-- Fetches the official [Robbins lunar crater database](https://astrogeology.usgs.gov/search/map/Moon/Research/Craters/lunar_crater_database_robbins_2018) zip from USGS
+- Fetches the official zip from USGS ([direct link](https://astrogeology.usgs.gov/ckan/dataset/f89f5478-b69a-486c-b9b5-30d7b0c5ad2b/resource/c4f25cc2-4f8a-4207-a845-5e176da3ac5a/download/lunar_crater_database_robbins_2018))
 - Extracts to `data/robbins_bundle/.../lunar_crater_database_robbins_2018.csv`
 
 **If you skip download:** `npm run analyze` will fail with a message pointing you to run `npm run download`. The 3D map and visual guide still load, but they use the committed `output/mission_sites.json` from the last analysis until you regenerate it.
@@ -73,6 +73,11 @@ See `output/mission_sites.json` for full ranked lists.
 ## Data source
 
 [Robbins et al. 2018 Lunar Crater Database](https://astrogeology.usgs.gov/search/map/Moon/Research/Craters/lunar_crater_database_robbins_2018) — USGS Astrogeology.
+
+**Direct download (zip, ~92 MB):**  
+https://astrogeology.usgs.gov/ckan/dataset/f89f5478-b69a-486c-b9b5-30d7b0c5ad2b/resource/c4f25cc2-4f8a-4207-a845-5e176da3ac5a/download/lunar_crater_database_robbins_2018
+
+Or run `npm run download` from this repo to fetch and extract the CSV automatically.
 
 ## Hallucination guardrails
 

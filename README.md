@@ -6,11 +6,31 @@ Lunar mission site selection for **Artemis II**: analyze the **Robbins 2018 luna
 
 Originally built for the ADMI hackathon; recreated with data-backed rankings and an interactive 3D moon map.
 
+## For other users — download the dataset first
+
+**The crater dataset is not stored in this repo** (it is ~92 MB). After you clone or fork the project, you must download it before analysis will work.
+
+```bash
+git clone https://github.com/Todd838/Artemis-II.git
+cd Artemis-II
+npm run download    # downloads & extracts Robbins 2018 CSV from USGS (~2–5 min)
+npm run analyze     # rebuilds output/mission_sites.json from the full catalog
+```
+
+**Requirements:** Node.js 18+, plus `curl` and `unzip` (macOS/Linux usually have these).
+
+**What `npm run download` does:**
+- Fetches the official [Robbins lunar crater database](https://astrogeology.usgs.gov/search/map/Moon/Research/Craters/lunar_crater_database_robbins_2018) zip from USGS
+- Extracts to `data/robbins_bundle/.../lunar_crater_database_robbins_2018.csv`
+
+**If you skip download:** `npm run analyze` will fail with a message pointing you to run `npm run download`. The 3D map and visual guide still load, but they use the committed `output/mission_sites.json` from the last analysis until you regenerate it.
+
 ## Quick start
 
 ```bash
-cd ADMI
-npm run download    # if data/ not present (~92 MB zip)
+git clone https://github.com/Todd838/Artemis-II.git
+cd Artemis-II
+npm run download    # required on a fresh clone
 npm run analyze     # Challenges 1–5 → output/mission_sites.json
 npm run serve       # http://localhost:8080
 ```

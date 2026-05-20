@@ -1,6 +1,6 @@
 # Artemis II
 
-[![GitHub](https://img.shields.io/badge/GitHub-Todd838%2Fartemis--ii-181717?logo=github)](https://github.com/Todd838/artemis-ii)
+[![GitHub](https://img.shields.io/badge/GitHub-Todd838%2FArtemis--II-181717?logo=github)](https://github.com/Todd838/Artemis-II)
 
 Lunar mission site selection for **Artemis II**: analyze the **Robbins 2018 lunar crater database** (~1.3M craters) to recommend **habitation**, **landing**, and **mining** sites at the lunar South Pole.
 

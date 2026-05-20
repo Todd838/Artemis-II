@@ -2,6 +2,7 @@
   "name": "artemis-ii",
   "version": "1.0.0",
   "description": "Artemis II — lunar crater mission site selection (Robbins database)",
+  "repository": "https://github.com/Todd838/artemis-ii",
   "private": true,
   "scripts": {
     "download": "bash scripts/download_data.sh",

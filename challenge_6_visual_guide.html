@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artemis II — Mission Visual Guide</title>
+  <style>
+    :root {
+      --bg: #0a0e14;
+      --card: #121a26;
+      --accent: #7eb8ff;
+      --landing: #3dff8a;
+      --hab: #4da6ff;
+      --mine: #ffb347;
+      --text: #e8eef7;
+      --muted: #8a9bb0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.75rem;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.35rem;
+    }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 2rem; }
+    h2 {
+      font-size: 1.1rem;
+      margin: 2rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid rgba(126,184,255,0.3);
+      color: var(--accent);
+    }
+    h3 { font-size: 0.95rem; margin: 1.25rem 0 0.5rem; }
+    p, li { font-size: 0.9rem; color: var(--muted); }
+    li { margin: 0.35rem 0 0.35rem 1.25rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(126,184,255,0.15);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1rem 0;
+    }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .stat { text-align: center; padding: 1rem; }
+    .stat strong { display: block; font-size: 1.5rem; color: var(--text); }
+    .stat span { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    th { color: var(--accent); font-weight: 600; }
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .tag.yes { background: rgba(61,255,138,0.15); color: var(--landing); }
+    .tag.no { background: rgba(255,100,100,0.12); color: #ff8a8a; }
+    .tag.partial { background: rgba(255,179,71,0.15); color: var(--mine); }
+    a.cta {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.65rem 1.2rem;
+      background: rgba(126,184,255,0.2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    a.cta:hover { background: rgba(126,184,255,0.35); }
+    .role-landing { color: var(--landing); }
+    .role-habitation { color: var(--hab); }
+    .role-mining { color: var(--mine); }
+    .mission-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+      font-size: 0.78rem;
+    }
+    .mission-flow span {
+      background: rgba(255,255,255,0.05);
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .mission-flow span::after { content: " →"; opacity: 0.4; }
+    .mission-flow span:last-child::after { content: ""; }
+  </style>
+</head>
+<body>
+  <h1>Artemis II — Mission Briefing</h1>
+  <p class="subtitle">Data-driven lunar site selection · Robbins 2018 crater catalog</p>
+
+  <div class="card">
+    <h3>Mission context</h3>
+    <p>Artemis II returns crewed lunar exploration. Student analysts use real crater data to recommend <strong>habitation</strong>, <strong>landing</strong>, and <strong>mining</strong> sites at the South Pole — with no single “correct” answer, only justified trade-offs.</p>
+    <div class="mission-flow">
+      <span>Load dataset</span>
+      <span>Clean &amp; stats</span>
+      <span>Density maps</span>
+      <span>Safe landing bins</span>
+      <span>Mining hotspots</span>
+      <span>3D mission map</span>
+    </div>
+  </div>
+
+  <div class="grid" id="stats-grid"></div>
+
+  <h2>Challenge summaries</h2>
+  <div id="challenges"></div>
+
+  <h2>Recommended sites (South Pole)</h2>
+  <div class="card">
+    <h3 class="role-landing">Landing — lowest crater density</h3>
+    <table id="table-landing"><thead><tr><th>Rank</th><th>Region</th><th>Density</th><th>Craters</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="card">
+    <h3 class="role-habitation">Habitation — balanced trade-offs</h3>
+    <table id="table-habitation"><thead><tr><th>Rank</th><th>Region</th><th>Density</th><th>Craters</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="card">
+    <h3 class="role-mining">Mining — high density (meteorite exposure proxy)</h3>
+    <table id="table-mining"><thead><tr><th>Rank</th><th>Region</th><th>Density</th><th>Craters</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <h2>Evidence audit</h2>
+  <div class="card">
+    <table id="evidence-table">
+      <thead><tr><th>Claim</th><th>CSV alone?</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h2>What we cannot claim from craters alone</h2>
+  <ul id="warnings"></ul>
+
+  <a class="cta" href="challenge_5_3d_moon_mission_map.html">Open 3D Moon Mission Map →</a>
+
+  <script>
+    const EVIDENCE = [
+      ["Crater coordinates & diameters", "yes"],
+      ["Crater density per lat/lon bin", "yes"],
+      ["South Pole low-density landing bins", "yes"],
+      ["High-density → mining exposure (proxy)", "partial"],
+      ["Water ice / volatiles", "no"],
+      ["Illumination persistence", "no"],
+      ["Slope / terrain hazards", "no"],
+      ["Earth visibility / relay", "no"],
+      ["Meteoroid flux (impacts/year)", "no"],
+      ["Weighted scores (e.g. 8.9 vs 7.6)", "no"],
+    ];
+
+    function fillTable(role, id) {
+      const tbody = document.querySelector(`#${id} tbody`);
+      (window.mission.sites[role] || []).forEach((s) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${s.rank}</td><td>${s.label}</td><td>${s.densityPerDeg2?.toFixed(1)}</td><td>${s.craterCount}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function main() {
+      const res = await fetch('output/mission_sites.json');
+      window.mission = await res.json();
+      const s = window.mission.summaries;
+      const c2 = s.challenge2.statistics;
+
+      document.getElementById('stats-grid').innerHTML = `
+        <div class="stat card"><strong>${(s.challenge1.validAfterClean/1e6).toFixed(2)}M</strong><span>Valid craters</span></div>
+        <div class="stat card"><strong>${c2.meanDiameterKm.toFixed(1)} km</strong><span>Mean diameter</span></div>
+        <div class="stat card"><strong>${s.challenge4.landingSites.length}</strong><span>Landing candidates</span></div>
+        <div class="stat card"><strong>10°</strong><span>Bin size (Ch. 3–4)</span></div>
+      `;
+
+      const ch = [
+        ['Challenge 1: Load & Inspect', `Columns: ${s.challenge1.columns.join(', ')}. Records: ${s.challenge1.totalRecords.toLocaleString()} → ${s.challenge1.validAfterClean.toLocaleString()} valid after cleaning.`],
+        ['Challenge 2: Statistics & Cleaning', `Diameter ${s.challenge2.filters.minDiameterKm}–${s.challenge2.filters.maxDiameterKm} km. Mean ${c2.meanDiameterKm.toFixed(2)} km, median ${c2.medianDiameterKm.toFixed(2)} km.`],
+        ['Challenge 3: Density Mapping', `${s.challenge3.binSizeDegrees}° bins. Heatmaps show terrain roughness / geological history proxies.`],
+        ['Challenge 4: Safe Landing Sites', `South Pole lat ${s.challenge4.constraint.latMin}° to ${s.challenge4.constraint.latMax}°. Ranked by lowest density.`],
+        ['Challenge 5: Mining Opportunities', `High-density bins flagged; medium craters (5–25 km) noted. External ice/element maps required for resource claims.`],
+      ];
+      document.getElementById('challenges').innerHTML = ch.map(([t, d]) => `<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+      fillTable('landing', 'table-landing');
+      fillTable('habitation', 'table-habitation');
+      fillTable('mining', 'table-mining');
+
+      const evBody = document.querySelector('#evidence-table tbody');
+      EVIDENCE.forEach(([claim, level]) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${claim}</td><td><span class="tag ${level}">${level}</span></td>`;
+        evBody.appendChild(tr);
+      });
+
+      const ul = document.getElementById('warnings');
+      (window.mission.hallucinationWarnings || []).forEach((w) => {
+        const li = document.createElement('li');
+        li.textContent = w;
+        ul.appendChild(li);
+      });
+    }
+    main().catch(() => {
+      document.body.innerHTML += '<p style="color:#ff8a8a">Run <code>npm run analyze</code> then serve this folder (npm run serve).</p>';
+    });
+  </script>
+</body>
+</html>

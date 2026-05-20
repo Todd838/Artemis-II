@@ -1,0 +1,6 @@
+# Large Robbins dataset — run npm run download locally
+data/*
+!data/README.md
+node_modules/
+.DS_Store
+*.zip

@@ -1,0 +1,350 @@
+{
+  "challenge1": {
+    "title": "Loading and Inspecting the Dataset",
+    "columns": [
+      "LAT_ELLI_IMG",
+      "LON_ELLI_IMG",
+      "DIAM_CIRC_IMG",
+      "CRATER_ID"
+    ],
+    "totalRecords": 1296796,
+    "validAfterClean": 1296740,
+    "droppedMissing": 38,
+    "droppedOutOfSizeRange": 18
+  },
+  "challenge2": {
+    "title": "Basic Crater Statistics and Cleaning",
+    "filters": {
+      "minDiameterKm": 1,
+      "maxDiameterKm": 500
+    },
+    "statistics": {
+      "count": 1296740,
+      "meanDiameterKm": 2.47337017079993,
+      "minDiameterKm": 1,
+      "maxDiameterKm": 463.755,
+      "medianDiameterKm": 1.56695
+    }
+  },
+  "challenge3": {
+    "title": "Mapping Crater Density",
+    "binSizeDegrees": 10,
+    "topDenseBinsGlobal": [
+      {
+        "latBin": -10,
+        "lonBin": 70,
+        "count": 5221
+      },
+      {
+        "latBin": -30,
+        "lonBin": 90,
+        "count": 5211
+      },
+      {
+        "latBin": -20,
+        "lonBin": 80,
+        "count": 4958
+      },
+      {
+        "latBin": 10,
+        "lonBin": 180,
+        "count": 4954
+      },
+      {
+        "latBin": -50,
+        "lonBin": 20,
+        "count": 4953
+      },
+      {
+        "latBin": 20,
+        "lonBin": 140,
+        "count": 4881
+      },
+      {
+        "latBin": 30,
+        "lonBin": 130,
+        "count": 4739
+      },
+      {
+        "latBin": 30,
+        "lonBin": 140,
+        "count": 4696
+      },
+      {
+        "latBin": 20,
+        "lonBin": 130,
+        "count": 4668
+      },
+      {
+        "latBin": 0,
+        "lonBin": 140,
+        "count": 4606
+      },
+      {
+        "latBin": -10,
+        "lonBin": 140,
+        "count": 4564
+      },
+      {
+        "latBin": -40,
+        "lonBin": 60,
+        "count": 4546
+      },
+      {
+        "latBin": 20,
+        "lonBin": 160,
+        "count": 4543
+      },
+      {
+        "latBin": -40,
+        "lonBin": 100,
+        "count": 4503
+      },
+      {
+        "latBin": 10,
+        "lonBin": 140,
+        "count": 4438
+      }
+    ]
+  },
+  "challenge4": {
+    "title": "Selecting Safe Lunar Base Sites (South Pole)",
+    "constraint": {
+      "latMin": -90,
+      "latMax": -60,
+      "binSize": 10
+    },
+    "landingSites": [
+      {
+        "rank": 1,
+        "role": "landing",
+        "latMin": -70,
+        "latMax": -60,
+        "lonMin": 270,
+        "lonMax": 280,
+        "label": "Lat [-70, -60), Lon [270, 280)",
+        "centerLat": -64.7714940993789,
+        "centerLon": 275.71480900621157,
+        "craterCount": 644,
+        "densityPerDeg2": 15.23833819550209,
+        "medianMediumCraterKm": 5.86771,
+        "rationale": "Lowest crater density in South Pole bins → smoother terrain for landing.",
+        "dataBacked": true
+      },
+      {
+        "rank": 2,
+        "role": "landing",
+        "latMin": -80,
+        "latMax": -70,
+        "lonMin": 90,
+        "lonMax": 100,
+        "label": "Lat [-80, -70), Lon [90, 100)",
+        "centerLat": -74.47446100217867,
+        "centerLon": 96.11488867102398,
+        "craterCount": 459,
+        "densityPerDeg2": 17.734398170667294,
+        "medianMediumCraterKm": 6.76603,
+        "rationale": "Lowest crater density in South Pole bins → smoother terrain for landing.",
+        "dataBacked": true
+      },
+      {
+        "rank": 3,
+        "role": "landing",
+        "latMin": -70,
+        "latMax": -60,
+        "lonMin": 260,
+        "lonMax": 270,
+        "label": "Lat [-70, -60), Lon [260, 270)",
+        "centerLat": -64.08441780303029,
+        "centerLon": 264.3992373737374,
+        "craterCount": 792,
+        "densityPerDeg2": 18.740316538567786,
+        "medianMediumCraterKm": 6.3328,
+        "rationale": "Lowest crater density in South Pole bins → smoother terrain for landing.",
+        "dataBacked": true
+      },
+      {
+        "rank": 4,
+        "role": "landing",
+        "latMin": -80,
+        "latMax": -70,
+        "lonMin": 80,
+        "lonMax": 90,
+        "label": "Lat [-80, -70), Lon [80, 90)",
+        "centerLat": -74.41611698113202,
+        "centerLon": 84.28950584905665,
+        "craterCount": 530,
+        "densityPerDeg2": 20.477627517328248,
+        "medianMediumCraterKm": 8.10893,
+        "rationale": "Lowest crater density in South Pole bins → smoother terrain for landing.",
+        "dataBacked": true
+      },
+      {
+        "rank": 5,
+        "role": "landing",
+        "latMin": -90,
+        "latMax": -80,
+        "lonMin": 80,
+        "lonMax": 90,
+        "label": "Lat [-90, -80), Lon [80, 90)",
+        "centerLat": -83.71893750000002,
+        "centerLon": 84.86277689393945,
+        "craterCount": 264,
+        "densityPerDeg2": 26.4,
+        "medianMediumCraterKm": 8.5813,
+        "rationale": "Lowest crater density in South Pole bins → smoother terrain for landing.",
+        "dataBacked": true
+      },
+      {
+        "rank": 6,
+        "role": "landing",
+        "latMin": -70,
+        "latMax": -60,
+        "lonMin": 120,
+        "lonMax": 130,
+        "label": "Lat [-70, -60), Lon [120, 130)",
+        "centerLat": -64.98952585203654,
+        "centerLon": 124.99889027431442,
+        "craterCount": 1203,
+        "densityPerDeg2": 28.465405045324555,
+        "medianMediumCraterKm": 7.00366,
+        "rationale": "Lowest crater density in South Pole bins → smoother terrain for landing.",
+        "dataBacked": true
+      },
+      {
+        "rank": 7,
+        "role": "landing",
+        "latMin": -90,
+        "latMax": -80,
+        "lonMin": 170,
+        "lonMax": 180,
+        "label": "Lat [-90, -80), Lon [170, 180)",
+        "centerLat": -83.48344620689647,
+        "centerLon": 174.6084827586208,
+        "craterCount": 290,
+        "densityPerDeg2": 29,
+        "medianMediumCraterKm": 6.08209,
+        "rationale": "Lowest crater density in South Pole bins → smoother terrain for landing.",
+        "dataBacked": true
+      },
+      {
+        "rank": 8,
+        "role": "landing",
+        "latMin": -80,
+        "latMax": -70,
+        "lonMin": 110,
+        "lonMax": 120,
+        "label": "Lat [-80, -70), Lon [110, 120)",
+        "centerLat": -74.18747763819097,
+        "centerLon": 114.96869974874375,
+        "craterCount": 796,
+        "densityPerDeg2": 30.755078309043938,
+        "medianMediumCraterKm": 6.06485,
+        "rationale": "Lowest crater density in South Pole bins → smoother terrain for landing.",
+        "dataBacked": true
+      }
+    ]
+  },
+  "challenge5": {
+    "title": "Identifying Meteorite Mining Opportunities",
+    "miningSites": [
+      {
+        "rank": 1,
+        "role": "mining",
+        "latMin": -80,
+        "latMax": -70,
+        "lonMin": 200,
+        "lonMax": 210,
+        "label": "Lat [-80, -70), Lon [200, 210)",
+        "centerLat": -73.73687626774833,
+        "centerLon": 205.2577702839758,
+        "craterCount": 1972,
+        "densityPerDeg2": 76.19222917768171,
+        "medianMediumCraterKm": 5.79513,
+        "rationale": "Higher crater density suggests more impact exposure; medium craters may expose subsurface material. Requires external ice/element maps for resource claims.",
+        "dataBacked": "partial"
+      },
+      {
+        "rank": 2,
+        "role": "mining",
+        "latMin": -70,
+        "latMax": -60,
+        "lonMin": 200,
+        "lonMax": 210,
+        "label": "Lat [-70, -60), Lon [200, 210)",
+        "centerLat": -65.20638192197899,
+        "centerLon": 205.11781319378372,
+        "craterCount": 3153,
+        "densityPerDeg2": 74.60633591679827,
+        "medianMediumCraterKm": 6.02256,
+        "rationale": "Higher crater density suggests more impact exposure; medium craters may expose subsurface material. Requires external ice/element maps for resource claims.",
+        "dataBacked": "partial"
+      },
+      {
+        "rank": 3,
+        "role": "mining",
+        "latMin": -80,
+        "latMax": -70,
+        "lonMin": 210,
+        "lonMax": 220,
+        "label": "Lat [-80, -70), Lon [210, 220)",
+        "centerLat": -73.88490940970185,
+        "centerLon": 214.49359263588562,
+        "craterCount": 1711,
+        "densityPerDeg2": 66.10796355122383,
+        "medianMediumCraterKm": 5.78111,
+        "rationale": "Higher crater density suggests more impact exposure; medium craters may expose subsurface material. Requires external ice/element maps for resource claims.",
+        "dataBacked": "partial"
+      },
+      {
+        "rank": 4,
+        "role": "mining",
+        "latMin": -80,
+        "latMax": -70,
+        "lonMin": 160,
+        "lonMax": 170,
+        "label": "Lat [-80, -70), Lon [160, 170)",
+        "centerLat": -74.02962737430173,
+        "centerLon": 165.2037337057726,
+        "craterCount": 1611,
+        "densityPerDeg2": 62.24426024606757,
+        "medianMediumCraterKm": 5.94506,
+        "rationale": "Higher crater density suggests more impact exposure; medium craters may expose subsurface material. Requires external ice/element maps for resource claims.",
+        "dataBacked": "partial"
+      },
+      {
+        "rank": 5,
+        "role": "mining",
+        "latMin": -70,
+        "latMax": -60,
+        "lonMin": 210,
+        "lonMax": 220,
+        "label": "Lat [-70, -60), Lon [210, 220)",
+        "centerLat": -65.15655157329235,
+        "centerLon": 214.86304144282389,
+        "craterCount": 2606,
+        "densityPerDeg2": 61.66321325695411,
+        "medianMediumCraterKm": 6.65711,
+        "rationale": "Higher crater density suggests more impact exposure; medium craters may expose subsurface material. Requires external ice/element maps for resource claims.",
+        "dataBacked": "partial"
+      },
+      {
+        "rank": 6,
+        "role": "mining",
+        "latMin": -80,
+        "latMax": -70,
+        "lonMin": 280,
+        "lonMax": 290,
+        "label": "Lat [-80, -70), Lon [280, 290)",
+        "centerLat": -74.67996582438417,
+        "centerLon": 284.6101901452938,
+        "craterCount": 1583,
+        "densityPerDeg2": 61.16242332062381,
+        "medianMediumCraterKm": 5.86065,
+        "rationale": "Higher crater density suggests more impact exposure; medium craters may expose subsurface material. Requires external ice/element maps for resource claims.",
+        "dataBacked": "partial"
+      }
+    ],
+    "note": "Impact flux and water-ice claims require external sources — see EVIDENCE_TABLE.md"
+  }
+}

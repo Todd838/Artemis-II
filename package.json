@@ -1,0 +1,11 @@
+{
+  "name": "artemis-ii",
+  "version": "1.0.0",
+  "description": "Artemis II — lunar crater mission site selection (Robbins database)",
+  "private": true,
+  "scripts": {
+    "download": "bash scripts/download_data.sh",
+    "analyze": "node src/run_analysis.js",
+    "serve": "bash scripts/serve.sh"
+  }
+}
